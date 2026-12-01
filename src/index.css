@@ -221,9 +221,18 @@ input:focus-visible {
   border: 1px solid rgba(94, 234, 212, 0.18);
   border-radius: 20px;
   padding: clamp(25px, 4vw, 43px);
-  background: linear-gradient(105deg, #103747, #102c3a 52%, #0e2833);
+  background: linear-gradient(105deg, #6b3839, #492d35 52%, #352832);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.16);
 }
+
+.hero-card.on-track {
+  background: linear-gradient(105deg, #103747, #102c3a 52%, #0e2833);
+}
+
+.hero-card.below-target {
+  background: linear-gradient(105deg, #6b3839, #492d35 52%, #352832);
+}
+
 .hero-copy {
   max-width: 660px;
 }
@@ -257,8 +266,8 @@ input:focus-visible {
   color: #8bf0c1;
 }
 .status-chip.watch {
-  background: rgba(251, 191, 36, 0.15);
-  color: #fbd374;
+  background: #f08a833f;
+  color: #fdc0bb;
 }
 .primary-button,
 .secondary-button,
@@ -298,8 +307,21 @@ input:focus-visible {
   border-radius: 50%;
   background:
     radial-gradient(circle, #12303c 57%, transparent 58%),
-    conic-gradient(#6ce5cd var(--progress), rgba(255, 255, 255, 0.12) 0);
+    conic-gradient(
+      var(--progress-color) var(--progress),
+      rgba(255, 255, 255, 0.12) 0
+    );
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.progress-orbit.on-track {
+  --progress-color: #63d9c5;
+  color: #63d9c5;
+}
+
+.progress-orbit.below-target {
+  --progress-color: #f08b83;
+  color: #f08b83;
 }
 .progress-orbit > div {
   display: grid;
@@ -419,7 +441,7 @@ input:focus-visible {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin-top: 17px;
+  margin-top: 0px;
 }
 .target-number strong {
   font-size: 2.5rem;
@@ -441,6 +463,13 @@ input:focus-visible {
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #4ed3bc, #9af1dd);
+}
+.meter.on-track span {
+  background: #63d9c5;
+}
+
+.meter.below-target span {
+  background: #f08b83;
 }
 .target-stats {
   display: flex;
@@ -1171,4 +1200,129 @@ input:focus-visible {
   .scenario-summary span {
     font-size: 0.6rem;
   }
+}
+
+/* ----------------------------------------------------------*/
+.eligible-pill {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 7px;
+  width: fit-content;
+  flex-shrink: 0;
+
+  padding: 8px 13px;
+  border-radius: 10px;
+
+  background: rgba(99, 217, 197, 0.12);
+  border: 1px solid rgba(99, 217, 197, 0.08);
+
+  box-shadow: none;
+  transition: background 0.2s ease;
+}
+
+.eligible-pill:hover {
+  background: rgba(99, 217, 197, 0.18);
+  border-color: rgba(99, 217, 197, 0.12);
+  box-shadow: none;
+}
+
+.eligible-pill-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.eligible-pill-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #63d9c5;
+  box-shadow: none;
+}
+
+.eligible-pill-text {
+  color: #a9c9c5;
+  font-size: 0.94rem;
+  white-space: nowrap;
+}
+
+.eligible-pill-text strong {
+  color: #63d9c5;
+  font-weight: 650;
+}
+
+.eligible-pill-icon {
+  color: #63d9c5;
+  opacity: 0.9;
+}
+
+.eligible-pill-progress {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+}
+
+.eligible-pill-progress span {
+  flex: 1;
+  height: 3px;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.18);
+}
+
+.eligible-pill-progress span.filled {
+  background: #63d9c5;
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .eligible-pill {
+    padding: 7px 11px;
+    gap: 5px;
+  }
+
+  .eligible-pill-text {
+    font-size: 0.9rem;
+  }
+
+  .eligible-pill-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .target-stat {
+    padding: 9px 12px;
+    gap: 3px;
+    border-radius: 10px;
+  }
+
+  .target-stat b {
+    font-size: 1.3rem;
+  }
+}
+
+/* ------------------------------------------- */
+.target-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.target-progress-label span {
+  color: #829ba8;
+  font-size: 0.73rem;
+}
+
+.target-progress-label strong {
+  /* color: #63d9c5; */
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.on-track {
+  color: #63d9c5;
+}
+
+.below-target {
+  color: #f08b83;
 }

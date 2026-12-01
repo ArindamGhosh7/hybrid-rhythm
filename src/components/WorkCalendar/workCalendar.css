@@ -74,30 +74,45 @@
 .calendar-month-panel {
   padding: 24px clamp(18px, 3vw, 32px);
 }
+/* Ensure relative positioning on the months container */
 .calendar-months {
+  position: relative;
   width: 100%;
 }
+
 .calendar-month {
   width: 100%;
 }
+
 .calendar-caption {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 29px;
   margin-bottom: 17px;
 }
+
 .calendar-caption-label {
   color: #f3f8fa;
   font-size: 1rem;
   font-weight: 800;
 }
+
+/* Position nav over the caption bar with z-index and allow clicks */
 .calendar-nav {
   position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   display: flex;
   justify-content: space-between;
-  inset: 0;
+  align-items: center;
+  height: 29px;
+  z-index: 2;
+  pointer-events: none;
 }
+
 .calendar-nav-button {
   display: grid;
   width: 29px;
@@ -107,6 +122,20 @@
   border-radius: 8px;
   background: #142a3b;
   color: #b9ccd5;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.calendar-nav-button:hover {
+  background: #1b384f;
+  color: #f3f8fa;
+}
+
+/* Ensure the chevron SVGs inherit button color */
+.calendar-nav-button svg {
+  fill: currentColor;
+  width: 16px;
+  height: 16px;
 }
 .calendar-table {
   width: 100%;

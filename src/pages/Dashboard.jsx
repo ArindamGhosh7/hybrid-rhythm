@@ -7,6 +7,8 @@ import {
   Target,
   Lock,
   Pencil,
+  CheckCircle2,
+  ArrowUpRight,
 } from "lucide-react";
 
 import AnalyticsChart from "../components/AnalyticsChart";
@@ -44,10 +46,26 @@ export default function Dashboard({
   );
   console.log(currentWeek);
   const onTrack = dashboard.summary.currentYTD >= dashboard.summary.targetYTD;
+  // const progress = Math.min(
+  //   100,
+  //   (dashboard.summary.currentYTD / dashboard.summary.targetYTD) * 100,
+  // );
+
   const progress = Math.min(
     100,
-    (dashboard.summary.currentYTD / dashboard.summary.targetYTD) * 100,
+    Math.max(
+      0,
+      dashboard.summary.totalEligible
+        ? (dashboard.summary.totalPresent / dashboard.summary.totalEligible) *
+            100
+        : 0,
+    ),
   );
+
+  const attendanceStatus =
+    dashboard.summary.currentYTD >= dashboard.summary.targetYTD
+      ? "on-track"
+      : "below-target";
 
   async function saveCurrentWeek(value) {
     if (!currentWeek?.id) return;
@@ -149,7 +167,7 @@ export default function Dashboard({
 
         {activeView === "today" && (
           <div className="view-stack">
-            <section className="hero-card">
+            <section className={`hero-card ${attendanceStatus}`}>
               <div className="hero-copy">
                 <span
                   className={onTrack ? "status-chip good" : "status-chip watch"}
@@ -177,7 +195,7 @@ export default function Dashboard({
                 </button>
               </div>
               <div
-                className="progress-orbit"
+                className={`progress-orbit ${attendanceStatus}`}
                 aria-label={`${dashboard.summary.currentYTD}% attendance against ${dashboard.summary.targetYTD}% target`}
                 style={{ "--progress": `${progress}%` }}
               >
@@ -197,9 +215,28 @@ export default function Dashboard({
                     </p>
                     <h2>Log office attendance</h2>
                   </div>
-                  <span className="muted-badge">
-                    {currentWeek?.eligible_days ?? 0} eligible days
-                  </span>
+
+                  <div className="eligible-pill">
+                    <div className="eligible-pill-top">
+                      <span className="eligible-pill-text">
+                        <strong>{currentWeek?.eligible_days ?? 0}</strong>{" "}
+                        eligible office days
+                      </span>
+                    </div>
+
+                    <div className="eligible-pill-progress">
+                      {Array.from({ length: 5 }, (_, i) => (
+                        <span
+                          key={i}
+                          className={
+                            (i < currentWeek?.eligible_days ?? 0)
+                              ? "filled"
+                              : ""
+                          }
+                        />
+                      ))}
+                    </div>
+                  </div>
                 </div>
                 <p className="card-copy">
                   Update the weekly record when your office days change. You
@@ -224,14 +261,21 @@ export default function Dashboard({
                   {currentWeek?.eligible_days ?? 0} eligible office days
                 </p>
               </article>
+
               <article className="target-card">
-                <p className="eyebrow">Your target</p>
+                <p className="eyebrow">Your Attendance target benchmark</p>
                 <div className="target-number">
                   <strong>{dashboard.summary.targetYTD.toFixed(0)}%</strong>
                   <span>attendance goal</span>
                 </div>
-                <div className="meter">
+                <div className={`meter ${attendanceStatus}`}>
                   <span style={{ width: `${progress}%` }} />
+                </div>
+                <div className="target-progress-label">
+                  <span>Current progress</span>
+                  <strong className={`${attendanceStatus}`}>
+                    {dashboard.summary.currentYTD.toFixed(1)}%
+                  </strong>
                 </div>
                 <div className="target-stats">
                   <span>
@@ -239,6 +283,9 @@ export default function Dashboard({
                   </span>
                   <span>
                     <b>{dashboard.summary.totalEligible}</b> eligible
+                  </span>
+                  <span>
+                    <b>{calendarEvents.length}</b> Calendar exceptions
                   </span>
                 </div>
                 <button
@@ -256,35 +303,6 @@ export default function Dashboard({
               calendarEvents={calendarEvents}
               onOpenPlan={() => setActiveView("plan")}
             />
-            <section className="week-strip">
-              <div className="section-heading">
-                <div>
-                  <p className="eyebrow">At a glance</p>
-                  <h2>Your attendance record</h2>
-                </div>
-                <button
-                  className="text-button"
-                  type="button"
-                  onClick={() => setActiveView("history")}
-                >
-                  Open history →
-                </button>
-              </div>
-              <div className="week-summary">
-                <div>
-                  <strong>{dashboard.summary.totalPresent}</strong>
-                  <span>Office days recorded</span>
-                </div>
-                <div>
-                  <strong>{dashboard.summary.totalEligible}</strong>
-                  <span>Eligible days to date</span>
-                </div>
-                <div>
-                  <strong>{calendarEvents.length}</strong>
-                  <span>Calendar exceptions</span>
-                </div>
-              </div>
-            </section>
           </div>
         )}
 
