@@ -5,6 +5,8 @@ import {
   House,
   SlidersHorizontal,
   Target,
+  Lock,
+  Pencil,
 } from "lucide-react";
 
 import AnalyticsChart from "../components/AnalyticsChart";
@@ -339,9 +341,12 @@ export default function Dashboard({
                   onClick={() => setPlanningMode(!planningMode)}
                   aria-pressed={planningMode}
                 >
-                  {planningMode
-                    ? "Scenario editing on"
-                    : "Enable scenario editing"}
+                  {planningMode ? <Pencil size={15} /> : <Lock size={15} />}
+                  <span>
+                    {planningMode
+                      ? "Scenario editing on"
+                      : "Enable scenario editing"}
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -372,10 +377,13 @@ export default function Dashboard({
             />
             <section className="table-section">
               <div className="section-heading">
-                <div>
-                  <p className="eyebrow">Scenario composer</p>
-                  <h2>Future weekly plan</h2>
+                <div className="section-heading__left">
+                  <div className="section-heading__title-group">
+                    <p className="eyebrow">Scenario composer</p>
+                    <h2>Future weekly plan</h2>
+                  </div>
                 </div>
+
                 <button
                   type="button"
                   className={
@@ -384,13 +392,13 @@ export default function Dashboard({
                   onClick={() => setPlanningMode(!planningMode)}
                   aria-pressed={planningMode}
                 >
-                  {planningMode
-                    ? "Scenario editing on"
-                    : "Enable scenario editing"}
+                  {planningMode ? <Pencil size={15} /> : <Lock size={15} />}
+                  <span>
+                    {planningMode
+                      ? "Scenario editing on"
+                      : "Enable scenario editing"}
+                  </span>
                 </button>
-                <span className="muted-badge">
-                  {planningMode ? "Editing enabled" : "Enable editing above"}
-                </span>
               </div>
               <DataTable
                 weeks={dashboard.weeks}
